@@ -30,19 +30,19 @@ jobs:
       VITE_POOL_TYPE: ${{matrix.env}}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
 
       - name: corepack enable
         run: corepack enable
 
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v4.4.0
         with:
           node-version-file: '.nvmrc'
           cache: 'yarn'
 
       - name: Restore Yarn cache
-        uses: actions/cache@v4
+        uses: actions/cache@v4.3.0
         with:
           path: |
             .yarn/cache
@@ -72,7 +72,7 @@ jobs:
         run: yarn build
 
       - name: Upload build artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.6.2
         with:
           name: build-${{ matrix.env }}
           path: './dist'
@@ -82,13 +82,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
 
       - name: corepack enable
         run: corepack enable
 
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v4.4.0
         with:
           node-version-file: '.nvmrc'
           cache: 'yarn'
@@ -98,7 +98,7 @@ jobs:
           echo "VITE_BASE_URL=/${{ github.event.repository.name }}" >> .env
 
       - name: Restore Yarn cache
-        uses: actions/cache@v4
+        uses: actions/cache@v4.3.0
         with:
           path: |
             .yarn/cache
@@ -115,7 +115,7 @@ jobs:
         run: yarn build:iframe
 
       - name: Upload iframe build artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.6.2
         with:
           name: build-iframe
           path: './dist'
@@ -129,25 +129,25 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Download build StvPool
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v4.3.0
         with:
           name: build-StvPool
           path: './dist/StvPool'
 
       - name: Download build StvStETHPool
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v4.3.0
         with:
           name: build-StvStETHPool
           path: './dist/StvStETHPool'
 
       - name: Download build StvStrategyPool
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v4.3.0
         with:
           name: build-StvStrategyPool
           path: './dist/StvStrategyPool'
 
       - name: Download iframe build
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v4.3.0
         with:
           name: build-iframe
           path: './dist'
@@ -157,13 +157,13 @@ jobs:
           ls -la ./dist
 
       - name: Setup Pages
-        uses: actions/configure-pages@v4
+        uses: actions/configure-pages@v4.0.0
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v4.0.0
         with:
           path: './dist'
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v4.0.5
